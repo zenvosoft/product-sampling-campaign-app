@@ -1,0 +1,14 @@
+{{define "content"}}{{$s := .D}}
+<section class="card narrow left"><h1>Sample for a person</h1><p>{{$s.Name}}, {{$s.Product.Name}}</p>
+{{if $s.Product.Notice}}<p class="notice"><strong>Tell the person:</strong> {{$s.Product.Notice}}</p>{{end}}
+<form method="post" action="/sites/{{$s.ID}}/person">{{csrf $}}{{formerror $s.F}}
+{{choose $s.F "lot" "Lot" $s.Lots "required"}}
+{{input $s.F "qty" "Quantity" "number" "required" "min=1"}}
+{{input $s.F "name" "Name (may be empty)" "text" "maxlength=120" "autocomplete=off"}}
+{{input $s.F "email" "E-mail" "email" "maxlength=200" "autocomplete=off"}}
+{{input $s.F "phone" "Phone" "tel" "maxlength=40" "autocomplete=off"}}
+{{input $s.F "code" "Code of the card (empty = make one)" "text" "maxlength=20" "autocomplete=off"}}
+{{if $s.Campaign.MinAge}}{{checkbox $s.F "age" (print "Age checked: " $s.Campaign.MinAge " or older")}}{{end}}
+<div class="consent"><p class="pre">{{$s.Consent}}</p><p class="hint">Responsible: {{$s.Company}}, {{$s.Reach}}</p>{{checkbox $s.F "agreed" "The person has read this and agrees"}}{{checkbox $s.F "contact" "The person may be asked for an opinion later"}}</div>
+<div class="actions"><button class="big" type="submit">Handed out</button><a class="button ghost" href="/sites/{{$s.ID}}">Cancel</a></div></form></section>
+{{end}}

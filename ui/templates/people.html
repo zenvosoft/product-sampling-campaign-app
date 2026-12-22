@@ -1,0 +1,9 @@
+{{define "content"}}{{$d := .D}}
+<h1>People</h1>
+{{if $d.Due}}<div class="notice bad"><p>The time for keeping the data of {{$d.Due}} people is over.</p><form method="post" action="/people/erase-due" data-confirm="Erase these people for good?">{{csrf $}}<button class="danger" type="submit">Erase them now</button></form></div>{{end}}
+<form class="filters" method="get" action="/people">{{input $d.F "q" "Name, e-mail or phone" "search"}}<button type="submit">Show</button><a class="button ghost" href="/people">Clear</a></form>
+<div class="table-wrap"><table><thead><tr><th>Person</th><th>E-mail</th><th>Phone</th><th class="num">Samples</th><th>Last sample</th><th></th></tr></thead><tbody>
+{{range $d.Rows}}<tr><td><a href="/people/{{.ID}}">{{.Person.Text}}</a></td><td>{{.Email}}</td><td>{{.Phone}}</td><td class="num">{{.Samples}}</td><td>{{.Last.Text}}</td><td>{{if .Contact}}{{badge "good" "may be contacted"}}{{else}}{{badge "muted" "do not contact"}}{{end}}{{if .Due}} {{badge "bad" "to be erased"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">Nobody found.</td></tr>{{end}}</tbody></table></div>
+{{pager $d.Pager}}
+{{end}}

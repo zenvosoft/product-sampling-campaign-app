@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Handouts of {{$d.Campaign.Label}}</h1><a class="button ghost" href="/campaigns/{{$d.Campaign.ID}}">Back</a></div>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Site</th><th class="num">Samples</th><th>Lot</th><th>Card</th><th>Person</th><th>Response</th><th>By</th></tr></thead><tbody>
+{{range $d.Rows}}<tr{{if .Void}} class="void"{{end}}><td>{{datetime .CreatedAt}}</td><td><a href="/sites/{{.SiteID}}">{{.Site}}</a></td><td class="num">{{.Qty}}</td><td><a href="/lots/{{.LotID}}">{{.Lot}}</a></td><td>{{.Code}}</td><td>{{if .PersonID}}<a href="/people/{{.PersonID}}">{{.Person.Text}}</a>{{else if .Erased}}erased{{else}}–{{end}}</td><td>{{if .Void}}Taken back: {{.Why}}{{else if .Answered}}{{badge "good" "yes"}}{{end}}</td><td>{{.By}}</td></tr>
+{{else}}<tr><td colspan="8" class="empty">No handouts yet.</td></tr>{{end}}</tbody></table></div>
+{{pager $d.Pager}}
+{{end}}

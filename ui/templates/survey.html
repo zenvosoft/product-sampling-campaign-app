@@ -1,0 +1,19 @@
+{{define "content"}}{{$d := .D}}{{$f := $d.F}}
+<section class="card narrow">
+{{if $d.Thanks}}<h1>Thank you</h1><p>Your answers help to make the product better. You can close this page.</p>
+{{else if $d.Deleted}}<h1>Your data was deleted</h1><p>Your name, your contact data and your answers in own words are gone. You can close this page.</p>
+{{else if not $d.Found}}<h1>Your opinion</h1><p>Enter the code from the card that came with your sample.</p>
+<form method="get" action="/r">{{formerror $f}}<div class="field"><label for="code">Code</label><input id="code" name="code" value="{{$d.Code}}" maxlength="20" autocapitalize="characters" autocomplete="off" required></div><button class="big" type="submit">Next</button></form>
+<p class="hint"><a href="/r/erase">Delete my data</a></p>
+{{else if $d.Answered}}<h1>{{$d.Campaign.Name}}</h1><p>There is already a response with this card. Thank you.</p>{{if $d.Known}}<p><a href="/r/erase?code={{$d.Code}}">Delete my data</a></p>{{end}}
+{{else if ne $d.Campaign.Status "running"}}<h1>{{$d.Campaign.Name}}</h1><p>This campaign is over. Thank you for your interest.</p>{{if $d.Known}}<p><a href="/r/erase?code={{$d.Code}}">Delete my data</a></p>{{end}}
+{{else}}<h1>{{$d.Product.Name}}</h1><p>How did you like your sample?</p>
+<form method="post" action="/r">{{csrf $}}{{formerror $f}}<input type="hidden" name="code" value="{{$d.Code}}">
+{{range $q := $d.Campaign.Questions}}{{$n := print "q" $q.No}}{{$v := $f.Get $n}}
+{{if $q.Options}}<fieldset><legend>{{$q.Text}}</legend>{{if $q.Hint}}<p class="hint">{{$q.Hint}}</p>{{end}}<div class="{{if or (eq $q.Kind "rating") (eq $q.Kind "recommend")}}scale{{else}}list{{end}}">{{range $q.Options}}<label><input type="radio" name="{{$n}}" value="{{.}}"{{if eq . $v}} checked{{end}} required> <span>{{.}}</span></label>{{end}}</div></fieldset>
+{{else}}<div class="field"><label for="{{$n}}">{{$q.Text}} <span class="hint">optional, please no names or addresses</span></label><textarea id="{{$n}}" name="{{$n}}" rows="3" maxlength="1000">{{$v}}</textarea></div>{{end}}{{end}}
+{{$v := $f.Get "buy"}}<fieldset><legend>Have you bought the product since then?</legend><div class="list">{{range $d.Buying}}<label><input type="radio" name="buy" value="{{.Value}}"{{if eq .Value $v}} checked{{end}} required> <span>{{.Label}}</span></label>{{end}}</div></fieldset>
+<button class="big" type="submit">Send</button></form>
+<p class="hint">{{if $d.Open}}Your answers are stored without your name.{{else}}Your answers belong to the card with this code.{{end}} Responsible: {{$d.Settings.Company}}, {{$d.Settings.Contact}}.{{if $d.Known}} <a href="/r/erase?code={{$d.Code}}">Delete my data</a>{{end}}</p>{{end}}
+</section>
+{{end}}

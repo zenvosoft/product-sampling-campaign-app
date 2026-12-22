@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Products</h1>{{if can $ "supervisor"}}<a class="button" href="/products/new">Add product</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Size</th><th class="num">Cost per sample</th><th>Tell people</th><th></th><th></th></tr></thead><tbody>
+{{range .D}}<tr><td>{{.Code}}</td><td>{{.Name}}</td><td>{{.Size}}</td><td class="num">{{printf "%.2f" .Cost}}</td><td>{{.Notice}}</td><td>{{if .Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td><td>{{if can $ "supervisor"}}<a href="/products/{{.ID}}/edit">Edit</a>{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No products yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

@@ -1,0 +1,20 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1>
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">
+{{input .D.F "code" "Code" "text" "required" "maxlength=30"}}
+{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}
+{{choose .D.F "product_id" "Product" .D.Products "required"}}
+{{input .D.F "start" "First day" "date" "required"}}
+{{input .D.F "end" "Last day" "date" "required"}}
+{{input .D.F "goal" "Samples to give away" "number" "required" "min=1"}}
+{{input .D.F "responses" "Responses wanted" "number" "min=0"}}
+{{input .D.F "limit" "Samples per person (0 = no limit)" "number" "min=0"}}
+{{input .D.F "min_age" "Lowest age (0 = no limit)" "number" "min=0" "max=99"}}
+{{input .D.F "cost" "Costs that belong to no site" "number" "min=0" "step=any"}}
+{{input .D.F "open_code" "Open code for everybody (may be empty)" "text" "maxlength=20"}}
+{{if .D.New}}{{choose .D.F "from" "Take the questions of" .D.Choices}}{{end}}
+</div>
+<p class="hint">The limit works only for people who are recorded. With the open code, everybody can answer, also several times, so these responses are counted apart from those with a card.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+{{end}}

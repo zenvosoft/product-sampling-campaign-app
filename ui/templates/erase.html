@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card narrow"><h1>Delete my data</h1>
+<p>Enter the code of your card and the e-mail address or phone number that you gave. Your name, your contact data and your answers in own words are deleted at once and cannot be brought back.</p>
+<form method="post" action="/r/erase">{{csrf $}}{{formerror .D.F}}{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "contact" "E-mail or phone" "text" "required" "maxlength=200"}}<button class="danger" type="submit">Delete my data</button></form>
+{{if .D.Contact}}<p class="hint">Without the card, write to {{.D.Company}}, {{.D.Contact}}.</p>{{end}}</section>
+{{end}}

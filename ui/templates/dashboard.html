@@ -1,0 +1,11 @@
+{{define "content"}}{{$o := .D}}
+<div class="page-head"><h1>Dashboard</h1>{{if can $ "operator"}}<a class="button" href="/my">My sites</a>{{end}}</div>
+{{if $o.NoConsent}}<p class="notice">Before the first campaign, enter the company, a contact and the consent text under <a href="/settings">Data protection</a>.</p>{{end}}
+{{if and $o.Due (can $ "supervisor")}}<p class="notice bad">The time for keeping the data of {{$o.Due}} people is over. <a href="/people">Erase it</a></p>{{end}}
+<h2>Running campaigns</h2>
+<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Until</th><th>Given away</th><th class="num">Responses</th><th class="num">Response rate</th><th class="num">Cost per sample</th></tr></thead><tbody>
+{{range $o.Campaigns}}<tr><td><a href="/campaigns/{{.ID}}">{{.Label}}</a></td><td>{{.End.Text}}</td><td>{{template "goal" .}}</td><td class="num">{{.Totals.Answers}}{{if .Responses}} <span class="hint">of {{.Responses}}</span>{{end}}</td><td class="num">{{if .Totals.Cards}}{{pct .Totals.ResponseRate}}{{else}}–{{end}}</td><td class="num">{{if .Totals.Given}}{{printf "%.2f" .Totals.CostPerSample}}{{else}}–{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No campaign is running.</td></tr>{{end}}</tbody></table></div>
+<h2>Sites, up to one week ahead</h2>{{template "sitedays" $o.Sites}}
+{{if $o.Lots}}<h2>Lots to look at</h2><div class="table-wrap"><table><thead><tr><th>Lot</th><th>Product</th><th>Use until</th><th class="num">In the store</th><th class="num">At sites</th><th>State</th></tr></thead><tbody>{{range $o.Lots}}<tr><td><a href="/lots/{{.ID}}">{{.Code}}</a></td><td>{{.Product.Label}}</td><td>{{.Best.Text}}</td><td class="num">{{.Store}}</td><td class="num">{{.Sites}}</td><td>{{badge .Kind .State}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{end}}

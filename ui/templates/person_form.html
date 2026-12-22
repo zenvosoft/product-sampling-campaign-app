@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card narrow left"><h1>{{.D.Title}}</h1>
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+{{input .D.F "name" "Name" "text" "maxlength=120"}}{{input .D.F "email" "E-mail" "email" "maxlength=200"}}{{input .D.F "phone" "Phone" "tel" "maxlength=40"}}{{checkbox .D.F "contact" "May be contacted"}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+{{end}}

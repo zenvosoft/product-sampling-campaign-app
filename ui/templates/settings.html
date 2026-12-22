@@ -1,0 +1,8 @@
+{{define "content"}}{{$f := .D.F}}
+<section class="card"><h1>Data protection</h1>
+<form method="post" action="/settings">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "company" "Who is responsible for the data" "text" "required" "maxlength=200"}}{{input $f "contact" "Contact for questions" "text" "required" "maxlength=300"}}{{input $f "retention" "Erase people this many days after the campaign" "number" "required" "min=0" "max=3650"}}{{input $f "reminder" "Ask for a response after days" "number" "required" "min=0" "max=365"}}</div>
+{{textarea $f "consent" "Text that people agree to" "required"}}
+<p class="hint">Say in plain words what is stored, why, for how long, and how it can be deleted. Have the text and the number of days checked against the law of your country before you use them.{{if .D.Version}} This is version {{.D.Version}}. Older versions are kept, so that you can show what a person agreed to.{{end}}</p>
+{{if can $ "supervisor"}}<button type="submit">Save</button>{{end}}</form></section>
+{{end}}

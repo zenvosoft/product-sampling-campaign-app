@@ -1,0 +1,13 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1>
+<form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">
+{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}
+{{input .D.F "place" "Address" "text" "maxlength=200"}}
+{{input .D.F "day" "Day" "date" "required"}}
+{{input .D.F "staff" "Staff (user name)" "text" "maxlength=60"}}
+{{input .D.F "planned" "Samples planned" "number" "required" "min=1"}}
+{{input .D.F "cost" "Cost of stand, staff and travel" "number" "min=0" "step=any"}}
+</div>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+{{end}}

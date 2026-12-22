@@ -1,0 +1,10 @@
+{{define "history"}}
+<section class="card no-print">
+  <h2>History</h2>
+  {{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+  {{else}}<p class="empty">Nothing recorded yet.</p>{{end}}
+</section>
+{{end}}
+{{define "goal"}}<div class="goal"><meter min="0" max="{{.Goal}}" value="{{.Totals.Given}}"></meter> {{.Totals.Given}} of {{.Goal}} <span class="hint">{{pct .Reached}}</span></div>{{end}}
+{{define "sitedays"}}<div class="cards">{{range .}}<a class="tile {{.Status}}" href="/sites/{{.ID}}"><span class="tile-main"><strong>{{.Name}}</strong><span class="hint">{{.Campaign.Label}}{{if .Place}}, {{.Place}}{{end}}{{if .Staff}}, {{.Staff}}{{end}}</span></span><span class="tile-side"><strong>{{.Day.Long}}</strong><span class="hint">{{.Given}} given of {{.Planned}}, {{.Here}} left</span>{{badge .StatusKind .StatusText}}</span></a>
+{{else}}<p class="empty">No sites.</p>{{end}}</div>{{end}}
